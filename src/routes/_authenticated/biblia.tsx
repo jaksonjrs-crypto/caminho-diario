@@ -13,6 +13,7 @@ import { BOOKS, LOCKED_VERSIONS } from "@/lib/bible";
 import { GUIDED_BOOKS, loadBookData, loadGuide, type StudyNote } from "@/lib/bible-data";
 import { useVerseMarks } from "@/lib/marks";
 import { FONT_MAX, FONT_MIN, setPrefs, usePrefs } from "@/lib/prefs";
+import { useRecorded, useTracks } from "@/lib/recorded";
 import { toParts, useSpeech } from "@/lib/speech";
 
 export const Route = createFileRoute("/_authenticated/biblia")({
@@ -73,7 +74,12 @@ function Biblia() {
     ];
     return activeMode === "explicacao" ? intro : activeMode === "tudo" ? [...intro, ...reading] : reading;
   }, [text, chapterGuide, activeMode, book.name, cap]);
-  const speech = useSpeech(parts, prefs.rate);
+  const tracks = useTracks(livro, cap, activeMode === "explicacao" ? ["guia"] : activeMode === "capitulo" ? ["texto"] : ["guia", "texto"]);
+  const spoken = useSpeech(parts, prefs.rate);
+  const recorded = useRecorded(tracks.data, prefs.rate);
+  // Voz gravada quando existe; senão, a voz do aparelho.
+  const speech = tracks.data ? recorded : spoken;
+  const total = tracks.data ? recorded.total : parts.length;
   const reading = speech.current?.verse;
   useEffect(() => {
     if (reading) document.getElementById(`v${reading}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -123,7 +129,7 @@ function Biblia() {
           }}
         />
       ) : null}
-      <AudioPlayer speech={speech} total={parts.length} rate={prefs.rate} mode={activeMode} modes={chapterGuide ? ["tudo", "explicacao", "capitulo"] : ["capitulo"]} onMode={setMode} />
+      <AudioPlayer speech={speech} recorded={Boolean(tracks.data)} total={total} rate={prefs.rate} mode={activeMode} modes={chapterGuide ? ["tudo", "explicacao", "capitulo"] : ["capitulo"]} onMode={setMode} />
       {chapterGuide ? (
         <Panel className="mt-4">
           <details key={`${livro}-${cap}`}>

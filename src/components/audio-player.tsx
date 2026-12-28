@@ -10,20 +10,22 @@ const RATES = [0.8, 1, 1.2, 1.4];
 
 export function AudioPlayer({
   speech,
+  recorded,
   total,
   rate,
   mode,
   modes,
   onMode,
 }: {
-  speech: ReturnType<typeof useSpeech>;
+  speech: Pick<ReturnType<typeof useSpeech>, "index" | "playing" | "error" | "play" | "pause" | "stop" | "restart">;
+  recorded?: boolean;
   total: number;
   rate: number;
   mode: AudioMode;
   modes: AudioMode[];
   onMode: (m: AudioMode) => void;
 }) {
-  if (!speechSupported)
+  if (!recorded && !speechSupported)
     return <p className="mt-4 text-sm text-muted-foreground">Este navegador não tem leitura em voz alta. Abra no Chrome ou no Safari.</p>;
   return (
     <div className="mt-4 rounded-3xl border bg-card p-4 shadow-soft">

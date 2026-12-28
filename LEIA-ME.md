@@ -24,4 +24,4 @@ Arquivos estáticos em public/dados, gerados por scripts/gerar_dados.py (tabela 
 ## Áudio e contexto (piloto: João)
 
 public/dados/guias/JHN.json: contexto histórico e explicação de cada capítulo (escritos por IA, revisar) e os trechos de fala de Jesus.
-O áudio usa a voz do próprio aparelho (speechSynthesis). Para outro livro: criar o guia e incluir o código em GUIDED_BOOKS.
+João tem narração gravada (voz neural Kokoro, `public/audio/JHN`, gerada por `scripts/gerar_audio.py`). Onde não há gravação, o app usa a voz do próprio aparelho (speechSynthesis). Para outro livro: criar o guia, incluir o código em GUIDED_BOOKS, gravar o áudio e incluir em RECORDED_BOOKS. Se mudar o texto de um guia, apagar o áudio dele e gravar de novo.
