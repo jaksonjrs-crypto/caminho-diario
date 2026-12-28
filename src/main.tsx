@@ -3,6 +3,7 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { createRoot } from "react-dom/client";
 
 import { AuthProvider } from "@/lib/auth";
+import { applyPrefs } from "@/lib/prefs";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 
@@ -12,6 +13,8 @@ declare module "@tanstack/react-router" {
     router: typeof router;
   }
 }
+
+applyPrefs();
 
 createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={new QueryClient()}>

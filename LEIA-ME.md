@@ -20,3 +20,8 @@ Falta:
 Arquivos estáticos em public/dados, gerados por scripts/gerar_dados.py (tabela bible_verses não é usada).
 - Bíblia Livre (BLIVRE), Diego Santos, Mario Sérgio e Marco Teles, Creative Commons Atribuição.
 - Aquifer Open Study Notes (Mission Mutual), adaptação das Tyndale Open Study Notes, CC BY-SA 4.0: manter o crédito e a mesma licença nas notas. Tradução sem revisão declarada.
+
+## Áudio e contexto (piloto: João)
+
+public/dados/guias/JHN.json: contexto histórico e explicação de cada capítulo (escritos por IA, revisar) e os trechos de fala de Jesus.
+O áudio usa a voz do próprio aparelho (speechSynthesis). Para outro livro: criar o guia e incluir o código em GUIDED_BOOKS.
